@@ -1,0 +1,80 @@
+.card {
+  display: flex;
+  width: 350px;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  font-family: "Times New Roman", serif;
+}
+
+.card-left {
+  flex: 1;
+  background: #dde5b6; /* soft color */
+}
+
+.card-left .avatar {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 2s ease-in-out;
+}
+.card-left .avatar:hover{
+  transform: rotate(360deg) scale(1.2);
+}
+
+.card-right {
+  flex: 1;
+  padding: 20px;
+  background: #03045e; /* dark contrasting background */
+  color: #fde68a; /* lighter text for contrast */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: left;
+}
+
+.card-right h3 {
+  margin: 0 0 8px;
+}
+
+.card-right p,
+.card-right h4 {
+  margin: 4px 0;
+  font-weight: normal;
+}
+
+.slide-in-text > * {
+  /* start off to the right and transparent (for no-flash during load) */
+  transform: translateX(100%);
+  opacity: 0;
+
+  /* run the keyframed slide+dance once on load */
+  animation: slide-dance 900ms ease-out forwards;
+}
+
+/* Stagger the three lines */
+.slide-in-text > *:nth-child(1) { animation-delay: 0ms; }
+.slide-in-text > *:nth-child(2) { animation-delay: 120ms; }
+.slide-in-text > *:nth-child(3) { animation-delay: 240ms; }
+
+/* The choreography: slide in, overshoot, wobble, settle */
+@keyframes slide-dance {
+  0% {
+    transform: translateX(100%) rotate(0deg) scale(1);
+    opacity: 0;
+  }
+  60% {
+    transform: translateX(-6%) rotate(-2deg) scale(1.02); /* overshoot left */
+    opacity: 1;
+  }
+  80% {
+    transform: translateX(3%) rotate(2deg) scale(0.995);  /* swing back */
+  }
+  92% {
+    transform: translateX(-1%) rotate(-1deg) scale(1.005); /* tiny counter swing */
+  }
+  100% {
+    transform: translateX(0) rotate(0) scale(1);          /* settle */
+    opacity: 1;
+  }
+}

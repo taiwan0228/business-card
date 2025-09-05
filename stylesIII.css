@@ -1,0 +1,96 @@
+/* Card shell */
+.card {
+  display: flex;
+  width: 350px;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0,0,0,.12);
+  font-family: "Times New Roman", serif;
+  position: relative;
+}
+
+/* Left side: photo panel */
+.card-left {
+  flex: 1;
+  background: #dde5b6;          /* soft green */
+  position: relative;
+}
+
+.card-left .avatar {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;             /* keep selfie nicely cropped */
+  transition: transform 2s ease-in-out;
+}
+.card-left .avatar:hover { transform: rotate(360deg) scale(1.12); }
+
+/* Right side: dark panel with CURVED overlay edge */
+.card-right {
+  flex: 1;
+  padding: 22px 20px 20px 26px;
+  background: #03045e;           /* deep blue */
+  color: #fde68a;                 /* soft gold text */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: left;
+  position: relative;
+  z-index: 1;                     /* above left side */
+}
+
+/* Curved accent overlay that intrudes over the photo side */
+.card-right::before {
+  content: "";
+  position: absolute;
+  left: -56px;                    /* how far it overlaps the photo */
+  top: 0;
+  width: 120px;                   /* curve thickness */
+  height: 110%;
+  background: #03045e;           /* match right panel */
+  z-index: -1;                    /* sit behind the text but above photo */
+  /* The ellipse makes the arc. Tweak radii/anchor for more or less curve. */
+  clip-path: ellipse(70% 55% at 100% 50%);
+  /* pretty accent highlight on the curve edge */
+  box-shadow: -2px 0 0 #e0aaff inset;
+}
+
+/* Optional subtle gradient on the dark panel */
+.card-right {
+  background: linear-gradient(160deg, #03115e 0%, #03045e 55%, #041a7a 100%);
+}
+
+/* Typography */
+.card-right h3 { margin: 0 0 8px; font-size: 1.05rem; }
+.card-right p,
+.card-right h4 { margin: 4px 0; font-weight: normal; }
+
+/* Slide-in + dance you already had (kept as-is) */
+.slide-in-text > * {
+  transform: translateX(100%);
+  opacity: 0;
+  animation: slide-dance 900ms ease-out forwards;
+}
+.slide-in-text > *:nth-child(1) { animation-delay: 0ms; }
+.slide-in-text > *:nth-child(2) { animation-delay: 120ms; }
+.slide-in-text > *:nth-child(3) { animation-delay: 240ms; }
+@keyframes slide-dance {
+  0%   { transform: translateX(100%) rotate(0deg)   scale(1);    opacity: 0; }
+  60%  { transform: translateX(-6%)  rotate(-2deg)  scale(1.02); opacity: 1; }
+  80%  { transform: translateX(3%)   rotate(2deg)   scale(0.995);}
+  92%  { transform: translateX(-1%)  rotate(-1deg)  scale(1.005);}
+  100% { transform: translateX(0)    rotate(0)      scale(1);    opacity: 1; }
+}
+
+/* Small-screen nicety: stack with curve at top */
+@media (max-width: 420px) {
+  .card { flex-direction: column; }
+  .card-right::before {
+    left: 0;
+    top: -44px;
+    width: 100%;
+    height: 90px;
+    clip-path: ellipse(60% 100% at 50% 100%); /* curved header cap */
+    box-shadow: 0 2px 0 #e0aaff inset;
+  }
+}
